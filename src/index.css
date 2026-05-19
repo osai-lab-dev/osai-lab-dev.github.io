@@ -27,3 +27,84 @@ body {
   background-color: var(--tg-theme-bg-color);
   color: var(--tg-theme-text-color);
 }
+
+.heart-stage {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  isolation: isolate;
+}
+
+.heart-core {
+  z-index: 2;
+  display: grid;
+  height: 5.5rem;
+  width: 5.5rem;
+  place-items: center;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fb7185 0%, #e11d48 72%, #be123c 100%);
+  box-shadow:
+    0 0 18px rgb(225 29 72 / 45%),
+    0 0 42px rgb(225 29 72 / 30%);
+  animation: heart-pulse 1.45s ease-in-out infinite;
+}
+
+.heart-icon {
+  font-size: 2.4rem;
+  line-height: 1;
+  color: #fff;
+}
+
+.heart-radiation {
+  position: absolute;
+  height: 5rem;
+  width: 5rem;
+  border: 2px solid rgb(225 29 72 / 45%);
+  border-radius: 9999px;
+  transform: scale(0.6);
+  opacity: 0;
+  animation: heart-radiation 3s ease-out infinite;
+}
+
+.heart-radiation-1 {
+  animation-delay: 0s;
+}
+
+.heart-radiation-2 {
+  animation-delay: 1s;
+}
+
+.heart-radiation-3 {
+  animation-delay: 2s;
+}
+
+@keyframes heart-pulse {
+  0%,
+  100% {
+    transform: scale(0.92);
+  }
+  40% {
+    transform: scale(1.06);
+  }
+  52% {
+    transform: scale(0.98);
+  }
+  68% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes heart-radiation {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(2.45);
+    opacity: 0;
+  }
+}
