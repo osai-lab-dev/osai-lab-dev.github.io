@@ -13,7 +13,7 @@ export const resources = {
       },
       sections: {
         home: {
-          title: "Главная",
+          title: "",
           description: "Точка входа в мини-приложение",
         },
         media: {
